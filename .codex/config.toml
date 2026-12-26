@@ -1,0 +1,6 @@
+# Project-local Hindsight connection / Проектное подключение Hindsight
+[mcp_servers.hindsight]
+url = "http://127.0.0.1:8888/mcp/engineer-mind/"
+startup_timeout_sec = 60
+tool_timeout_sec = 300
+enabled_tools = ["retain", "sync_retain", "recall", "reflect", "get_operation"]

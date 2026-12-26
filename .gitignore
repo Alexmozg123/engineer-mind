@@ -1,0 +1,11 @@
+# Secrets and runtime data / Секреты и рабочие данные
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+.runtime/
+backups/
+*.log
