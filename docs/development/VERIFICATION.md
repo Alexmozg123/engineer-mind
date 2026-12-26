@@ -71,3 +71,12 @@ The temporary Ollama alias is removed after testing; the original qwen3 and qwen
 Временный alias Ollama удаляется после проверки; исходные qwen3 и qwen2.5 сохраняются.
 Phase 0 remains open until fresh-session recall is demonstrated. Do not equate this first published iteration with completed installation acceptance.
 Phase 0 остаётся открытой до демонстрации recall из новой сессии. Публикация первой итерации не означает завершения приёмки установки.
+
+## Publication / Публикация
+
+Bootstrap commit: `c22772cf24b600a6597b09c9bfa55ce4821ced25`.
+Author and committer verified: `Alexmozg123 <alexwot1212@yandex.ru>`; local config only.
+Автор и коммитер проверены; изменён только локальный конфиг проекта.
+HTTPS push failed with invalid username/token; SSH authentication also failed. Remote main was rechecked and remained at `7304207f84efc059b61935537beef76c503ee12e`.
+HTTPS push отклонён из-за авторизации; SSH также не авторизован. Проверенный удалённый main остался на исходном коммите.
+No force push was attempted. / Force push не выполнялся.

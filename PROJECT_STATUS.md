@@ -21,6 +21,9 @@ Iteration 1 infrastructure baseline prepared for the authorized GitHub main bran
 
 ## Blockers / Блокеры
 
+GitHub publication failed: stored HTTPS credentials were rejected; SSH also returned permission denied (publickey). Remote main still points to the original initial commit. Local GitHub authorization must be renewed before pushing; no remote history was changed.
+Публикация в GitHub не выполнена: сохранённые HTTPS-учётные данные отклонены, SSH вернул permission denied (publickey). Удалённый main остаётся на initial commit. Перед push требуется обновить локальную авторизацию; удалённая история не менялась.
+
 Complete fresh coding-agent session recall is not demonstrated. Local qwen3 session required ~48K prompt tokens; 64K profile used ~12 GB and was stopped. MCP itself works.
 Recall из полноценной новой сессии coding-агента не подтверждён. Локальная сессия qwen3 потребовала ~48K токенов; профиль 64K занял ~12 ГБ и был остановлен. Сам MCP работает.
 
@@ -44,4 +47,4 @@ Phase 0 is not accepted as complete; do not advance to Phase 1. / Phase 0 ещё
 
 ## Next step / Следующий шаг
 
-Finish fresh-session acceptance within Phase 0. / Завершить проверку новой сессии в Phase 0.
+Renew local GitHub authorization and push prepared commits, then finish fresh-session acceptance within Phase 0. / Обновить локальную авторизацию GitHub и отправить подготовленные коммиты, затем завершить проверку новой сессии в Phase 0.
