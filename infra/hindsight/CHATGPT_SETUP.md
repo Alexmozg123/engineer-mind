@@ -12,7 +12,13 @@
 
 ## Вход через браузер
 
-Из корня проекта:
+Из корня проекта сначала настроить права нового тома:
+
+```sh
+infra/hindsight/init_auth.sh
+```
+
+Команда меняет владельца только каталога OAuth на UID 1000 и устанавливает права 0700. Её можно повторять; учётные данные не удаляются. Затем выполнить вход:
 
 ```sh
 docker compose -f infra/hindsight/compose.yaml run --rm --no-deps --name engineer-mind-chatgpt-login -p 127.0.0.1:1455:1456 -v "$PWD/infra/hindsight/login_chatgpt.py:/login_chatgpt.py:ro" --entrypoint python hindsight -u /login_chatgpt.py
