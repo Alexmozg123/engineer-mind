@@ -1,4 +1,3 @@
-# Secrets and runtime data / Секреты и рабочие данные
 .env
 .env.*
 !.env.example
