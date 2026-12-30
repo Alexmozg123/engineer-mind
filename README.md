@@ -6,6 +6,9 @@
 
 ## С чего начать
 
+- [Полный трек фаз и статусы](PROJECT_PLAN.md).
+- [Как продолжить в новом чате](docs/development/NEW_CHAT.md) и [текущая передача](docs/development/HANDOFF.md).
+
 - [Текущее состояние и следующий шаг](PROJECT_STATUS.md).
 - [Правила работы coding-агентов](AGENTS.md).
 - [Запуск и обслуживание окружения](docs/development/BOOTSTRAP.md).

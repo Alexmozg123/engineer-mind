@@ -1,0 +1,15 @@
+{
+  "description": "Исходное задание владельца; архив, не текущий статус",
+  "original_attachment_sha256": "6bd50a8bb72c0852d1037dfeccb3bc4f0a6c49d4e7cf9655f8ab8088971f3dfb",
+  "normalized_archive_sha256": "7c03bf06ab3f1d428b250af1a9b06b73b0b32bd31c941e44dc61b79e04087c0d",
+  "phase_sections": {
+    "0": 5,
+    "1": 6,
+    "2": 7,
+    "3": 8,
+    "4": 9,
+    "5": 10,
+    "6": 11,
+    "7": 12
+  }
+}
