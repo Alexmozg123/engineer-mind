@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fresh-process MCP recall check / Проверка MCP из нового процесса."""
+"""
+EN: Opens a fresh MCP session and verifies recall of the synthetic fact.
+    Stores tool metadata and results in the ignored .runtime/ directory.
+
+RU: Открывает новую MCP-сессию и проверяет поиск синтетического факта.
+    Сохраняет описание инструментов и результаты в исключённом каталоге .runtime/.
+"""
 import json
 from pathlib import Path
 import urllib.request

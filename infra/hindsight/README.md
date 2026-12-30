@@ -1,31 +1,33 @@
-# Project memory / Проектная память
+# Память проекта
 
-Bank / Банк: `engineer-mind`.
-MCP URL: `http://127.0.0.1:8888/mcp/engineer-mind/`.
+Банк: `engineer-mind`.
+Адрес MCP: `http://127.0.0.1:8888/mcp/engineer-mind/`.
 
-One bank initially; tags distinguish architecture, research, practices, experiments, troubleshooting, development, preferences and learning.
-Один банк на старте; теги разделяют архитектуру, исследования, практики, эксперименты, ошибки, историю, предпочтения и обучение.
-Tags are organization, not an authorization boundary. / Теги — организация, а не граница авторизации.
+## Как организованы записи
 
-Use sync_retain for completed writes, or retain followed by get_operation until completion, for concise verified session summaries; recall at session start; reflect for synthesis when justified.
-Для завершённой записи использовать sync_retain либо retain с ожиданием через get_operation; сохранять краткие проверенные итоги; recall — контекст в начале сессии; reflect — синтез при необходимости.
-Include date, source path or URL, and status (verified, hypothesis, recommendation, approved).
-Указывать дату, путь или URL источника и статус (проверено, гипотеза, рекомендация, утверждено).
-Markdown and approved ADRs override generated memory. / Markdown и утверждённые ADR имеют приоритет.
+На старте используем один банк. Темы разделяются тегами: `architecture`, `research`, `practices`, `experiments`, `troubleshooting`, `development`, `preferences`, `learning`. Теги помогают искать записи, но не заменяют авторизацию.
 
-## Agent integration / Интеграция агента
+Каждая запись должна содержать дату, источник и статус: проверенный факт, гипотеза, рекомендация или утверждённое решение. Markdown и утверждённые ADR имеют приоритет над памятью.
 
-Project-scoped HTTP MCP is configured in `.codex/config.toml` with the URL above. A fresh `codex mcp list` process discovers it. No automatic transcript import or global hooks are installed.
-Проектное HTTP MCP настроено в `.codex/config.toml`; новый процесс `codex mcp list` видит подключение. Автоимпорт истории и глобальные hooks не установлены.
-The current official coding-agents package can install hooks plus MCP, but automatically ingests context and changes global agent settings.
-Официальный пакет coding-agents умеет устанавливать hooks и MCP, но автоматически собирает контекст и меняет глобальные настройки.
-Evaluate it separately after inspecting data scope and getting approval for automatic ingestion.
-Рассмотреть отдельно после проверки границ данных и согласования автоматического сбора.
+## Когда вызывать инструменты
 
-Only retain approved project summaries; never secrets, unrelated projects or raw private transcripts.
-Сохранять только согласованные итоги проекта; не сохранять секреты, другие проекты или личные стенограммы.
-No cloud fallback is allowed without consent. / Облачный fallback без согласия запрещён.
+- `recall` — получить контекст в начале сессии или перед решением задачи.
+- `sync_retain` — сохранить краткий итог и дождаться завершения.
+- `retain` — запустить асинхронное сохранение; затем проверять завершение через `get_operation`.
+- `reflect` — получить синтез существующей памяти. Результат нужно проверить по источникам.
 
-Default MCP has no authentication; published ports are restricted to loopback. Other local processes can still access it.
-По умолчанию MCP без авторизации; порты ограничены loopback. Другие локальные процессы всё ещё могут обращаться к нему.
-See ../../docs/development/BOOTSTRAP.md for lifecycle and acceptance checks.
+Не сохраняем секреты, чужие проекты и необработанные личные стенограммы. Автоматический импорт истории не включён. 30 декабря владелец разрешил LLM-обработку через OpenAI по подписке ChatGPT. База, embeddings и reranker остаются локальными; контекст для LLM передаётся OpenAI. Авторизация хранится в отдельном локальном томе. [Настройка подписки](CHATGPT_SETUP.md).
+
+## Подключение агента
+
+Проектная конфигурация находится в `.codex/config.toml`. Она разрешает только перечисленные операции памяти. Глобальные hooks не установлены.
+
+26 декабря отдельный MCP-клиент успешно извлёк тестовый факт. 30 декабря текущая сессия coding-агента также вызвала подключённый инструмент `recall` и получила этот факт. Подробности — в [результатах проверок](../../docs/development/VERIFICATION.md).
+
+Официальную интеграцию с автоматическим сбором сессий следует рассматривать отдельно: сначала проверить границы собираемых данных и согласовать их с владельцем.
+
+## Доступ и обслуживание
+
+API и MCP работают без авторизации; порты ограничены loopback. Другие процессы на этом компьютере всё ещё могут обращаться к ним.
+
+Команды запуска, остановки и резервирования находятся в [инструкции окружения](../../docs/development/BOOTSTRAP.md).

@@ -1,11 +1,10 @@
-# Skill map / Карта компетенций
+# Карта компетенций
 
-Baseline not assessed; do not infer proficiency from generated work.
-Исходный уровень не оценён; не делать выводы об уровне по сгенерированной работе.
+Исходный уровень пока не оценён. Создание файлов агентом не доказывает освоение соответствующих навыков владельцем проекта.
 
-| Area / Область | Status / Статус | Phase 0 goal / Цель Phase 0 |
+| Область | Текущая оценка | Учебная цель фазы 0 |
 |---|---|---|
-| Git | Unassessed / Не оценено | Explain local repository and branch / Объяснить локальный репозиторий и ветку |
-| Docker Compose | Unassessed / Не оценено | Explain ports, volumes and restart / Объяснить порты, тома и перезапуск |
-| Agent memory / Память | Unassessed / Не оценено | Distinguish retain, recall, reflect / Различать операции памяти |
-| Local inference / Локальный инференс | Unassessed / Не оценено | Explain privacy, RAM and quality trade-offs / Объяснить приватность, RAM и качество |
+| Git | Не оценено | Объяснить локальный репозиторий, ветку, автора коммита и отправку изменений |
+| Docker Compose | Не оценено | Объяснить порты, постоянные тома и перезапуск |
+| Память агента | Не оценено | Различать `retain`, `recall` и `reflect` |
+| Локальный инференс | Не оценено | Объяснить ограничения RAM, приватности и качества |

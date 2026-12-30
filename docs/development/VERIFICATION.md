@@ -1,29 +1,39 @@
-# Phase 0 verification / Проверки Phase 0
+# Проверки фазы 0
 
-Date / Дата: 2026-12-26. These are bootstrap smoke checks, not a model-quality benchmark.
-Это проверки запуска, а не бенчмарк качества модели.
+Обновлено: **30 декабря 2026 года**. Проверки ниже подтверждают подготовку окружения, но не заменяют оценку качества модели на реальных инженерных задачах.
 
-| Check / Проверка | Result / Результат | Evidence / Доказательство |
+## Результаты установки 26 декабря
+
+| Проверка | Результат | Подтверждение |
 |---|---|---|
-| Compose configuration / Конфигурация | PASS | `docker compose -f infra/hindsight/compose.yaml config --quiet` |
-| Native ARM64 image / Нативный образ | PASS | Registry manifest and container run / Манифест реестра и запуск |
-| Local Ollama connection / Локальная Ollama | PASS | Startup log confirms `ollama/qwen2.5:3b` / Журнал подтверждает подключение |
-| API health / Здоровье API | PASS | `/health`: healthy, database connected |
-| UI | PASS | HTTP 200 after redirect / После перенаправления |
-| Loopback binding / Привязка портов | PASS | Compose ps: 127.0.0.1:8888, 127.0.0.1:9999 |
-| Retain | PASS | 1 synthetic item, 9.41 s, 3296 reported tokens / 1 синтетический факт |
-| Recall | PASS | Retrieved cobalt workshop, 0.34 s / Получено cobalt workshop |
-| Reflect | PASS | Correct answer with source facts, 13.45 s, 17156 reported tokens / Правильный ответ с источниками |
-| Restart persistence / Сохранность после перезапуска | PASS | Same fact and observation returned / Вернулись тот же факт и observation |
-| Russian query / Русский запрос | PASS | Same fact retrieved / Получен тот же факт |
-| Fresh MCP client / Новый MCP-клиент | PASS | initialize, tools/list, tools/call recall |
-| Fresh coding-agent session / Новая сессия агента | NOT PASSED / НЕ ПРОЙДЕНО | 4K/32K context rejected ~48K prompt; 64K test stopped for excessive local memory use / Контекст 4K/32K недостаточен; проверка 64K остановлена из-за нагрузки |
-| Offline backup / Копия остановленного тома | PASS | `backups/hindsight-20261226T094810Z.tgz`, about 39 MiB, mode 0600 |
-| Restore / Восстановление | PASS | Separate volume and API on 127.0.0.1:18888 returned same fact; temporary resources removed / Отдельный том вернул факт, временные ресурсы удалены |
+| Конфигурация Compose | Пройдена | `docker compose config --quiet` |
+| Образ ARM64 | Пройдена | Проверены манифест реестра и запуск контейнера |
+| Подключение Ollama | Пройдена | Журнал подтверждал `ollama/qwen2.5:3b` |
+| API и БД | Пройдена | `/health` вернул исправное состояние и подключённую БД |
+| Интерфейс | Пройдена | HTTP 200 после перенаправления |
+| Привязка портов | Пройдена | Опубликованы только `127.0.0.1:8888` и `127.0.0.1:9999` |
+| `retain` | Пройдена | Один тестовый факт; 9,41 с; провайдер сообщил 3296 токенов |
+| `recall` | Пройдена | Получен факт о мастерской; 0,34 с |
+| `reflect` | Пройдена | Верный ответ со ссылками на факты; 13,45 с; 17156 токенов |
+| Перезапуск | Пройдена | Получены тот же факт и производное наблюдение |
+| Русский запрос | Пройдена | Получен тот же факт |
+| Отдельный MCP-клиент | Пройдена | Инициализация, список инструментов и вызов `recall` |
+| Резервная копия | Пройдена | `backups/hindsight-20261226T094810Z.tgz`, около 39 МиБ, права 0600 |
+| Восстановление | Пройдена | Отдельный том и API на порту 18888 вернули факт; временные ресурсы удалены |
 
-## Reproduce / Повторить
+## Доступ из сессии агента 30 декабря
 
-From the project root / Из корня проекта:
+Подключённый MCP-инструмент `mcp__hindsight__recall` вызван непосредственно из текущей сессии агента. Запрос содержал название EngineerMind и идентификатор `Aurora-742`.
+
+В ответе получен факт с идентификатором `7ce5dbe0-0030-4039-8297-a0f1de2e253f`, документом `phase0-canary-aurora-742` и тегом `bootstrap-canary`: робот хранит инструменты в `cobalt workshop`. Факт был записан 26 декабря и доступен в сессии 30 декабря.
+
+Таким образом, ранее открытая проверка доступа к памяти из другой сессии подтверждена прямым вызовом инструмента. Запуск отдельной локальной coding-модели для этого не требуется.
+
+Ранее попытка проверки через локальную `qwen3:4b` не завершилась: контекста 4K/32K не хватало для инструкций около 48K токенов, а профиль 64K занимал около 12 ГБ. Этот эксперимент остановлен, временный alias удалён; исходные модели сохранены.
+
+## Повторение проверок
+
+Из корня проекта:
 
 ```sh
 python3 infra/hindsight/check_memory.py retain
@@ -34,49 +44,65 @@ infra/hindsight/backup.sh
 python3 infra/hindsight/check_restore.py
 ```
 
-Synthetic canary: test robot Aurora-742 stores its toolbox in the cobalt workshop.
-Синтетический факт: тестовый робот Aurora-742 хранит инструменты в cobalt workshop.
-Document ID: `phase0-canary-aurora-742`; tag: `bootstrap-canary`.
-Raw results are ignored under `.runtime/`; backups are ignored under `backups/`.
-Исходные результаты и резервные копии исключены из Git.
+Тестовый факт: робот `Aurora-742` хранит инструменты в `cobalt workshop`. Идентификатор документа — `phase0-canary-aurora-742`, тег — `bootstrap-canary`.
 
-## Model provenance / Происхождение моделей
+Исходные ответы находятся в `.runtime/`, резервные копии — в `backups/`. Оба каталога исключены из Git.
 
-- Hindsight image digest: see Compose / Digest образа: см. Compose.
+## Зафиксированные версии моделей
+
+- Digest образа Hindsight указан в Compose.
 - Ollama `qwen2.5:3b`: `sha256:357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`.
-- BAAI/bge-small-en-v1.5 cached revision / Ревизия кеша: `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`.
-- hindsight-ai/hs-rerank-1 cached revision / Ревизия кеша: `6bc7caf42bfcd5873ed76309cd0785cb1f550f51`.
+- Ревизия кеша `BAAI/bge-small-en-v1.5`: `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`.
+- Ревизия кеша `hindsight-ai/hs-rerank-1`: `6bc7caf42bfcd5873ed76309cd0785cb1f550f51`.
 
-Image digest is pinned. Ollama/Hugging Face references remain mutable upstream; the observed revisions above document this installation. Review and revalidate before refreshing models.
-Digest образа закреплён. Ссылки Ollama/Hugging Face изменяемы; выше зафиксированы наблюдаемые ревизии установки. Перед обновлением требуется повторная проверка.
+Digest образа закреплён. Теги Ollama и ссылки Hugging Face изменяемы; выше записаны наблюдавшиеся ревизии установки. Обновление моделей требует проверки.
 
-## Limitations and lessons / Ограничения и уроки
+## Ограничения
 
-- One synthetic fact does not prove reliability on real engineering material or general Russian retrieval quality. / Один факт не доказывает надёжность на реальном контексте или качество русского поиска.
-- First reflect request used `include.facts=true` and received 422; release schema requires `{}`. The check was corrected and then passed. / Первый reflect получил 422 из-за include.facts=true; по схеме требуется {}, проверка исправлена и пройдена.
-- The extractor classified the synthetic robot fact as experience; fact-type classification has not been evaluated. / Экстрактор классифицировал синтетический факт как experience; качество классификации не оценено.
-- Observed Hindsight RSS via Docker stats: about 1.25 GiB after checks, excluding host Ollama and Docker VM overhead. / Около 1,25 ГиБ без Ollama хоста и накладных расходов VM.
-- Token usage is reported by the provider, not a monetary invoice. No paid LLM API is configured. / Токены сообщает провайдер; это не счёт. Платная LLM API не настроена.
-- API/MCP have no authentication; local processes can access loopback endpoints. / API/MCP без авторизации; локальные процессы имеют доступ.
+- Один тестовый факт не доказывает надёжность извлечения реального инженерного контекста или качество русского поиска в целом.
+- Первый запрос `reflect` получил HTTP 422: `include.facts` должен быть объектом `{}`, а не `true`. Проверка исправлена и пройдена.
+- Модель отнесла синтетический факт к типу `experience`; качество классификации не оценивалось.
+- После проверок контейнер использовал около 1,25 ГиБ RAM без учёта Ollama хоста и накладных расходов Docker VM.
+- Токены сообщает провайдер; это не денежный счёт. Платная LLM API не настроена.
+- API/MCP работают без авторизации; другие локальные процессы имеют доступ к loopback-портам.
+- В памяти найдена старая запись, представляющая согласованную публикацию как состоявшуюся. Это не доказательство публикации: проверять нужно удалённый Git. Документация и история Git имеют приоритет.
 
-## Fresh-session limitation / Ограничение новой сессии
+## Git и ограничения текущей проверки
 
-A fresh Codex CLI process discovered the project MCP configuration. A separate MCP client successfully recalled the fact. These checks do not prove a complete coding-agent session can call memory.
-Новый процесс Codex CLI обнаружил MCP-конфигурацию, отдельный MCP-клиент извлёк факт. Это не доказывает вызов памяти из полноценной сессии агента.
-The local qwen3:4b harness needed about 48K prompt tokens. At 64K context, its temporary profile consumed about 12 GB; the integration attempt was interrupted to release host memory before a tool call completed.
-Локальному harness qwen3:4b потребовалось около 48K токенов. При контексте 64K временный профиль занял около 12 ГБ; проверка остановлена до завершения вызова инструмента.
-Project trust was saved through the CLI's standard --trust option to allow the project MCP configuration. No global memory hooks were installed.
-Доверие к проекту сохранено штатным --trust для подключения проектного MCP. Глобальные hooks памяти не устанавливались.
-The temporary Ollama alias is removed after testing; the original qwen3 and qwen2.5 models are preserved.
-Временный alias Ollama удаляется после проверки; исходные qwen3 и qwen2.5 сохраняются.
-Phase 0 remains open until fresh-session recall is demonstrated. Do not equate this first published iteration with completed installation acceptance.
-Phase 0 остаётся открытой до демонстрации recall из новой сессии. Публикация первой итерации не означает завершения приёмки установки.
+Автор и коммитер исходных рабочих коммитов: `Alexmozg123 <alexwot1212@yandex.ru>`. 26 декабря HTTPS и SSH не прошли авторизацию.
 
-## Publication / Публикация
+30 декабря владелец сообщил об исправлении доступа и разрешил коммиты и push. В текущей песочнице GitHub не разрешается по DNS, а прямое обращение к API Hindsight по HTTP недоступно; при этом подключённый MCP-инструмент успешно работает. Эти ограничения среды агента не означают неисправность GitHub или Hindsight на компьютере владельца.
 
-Bootstrap commit: `c22772cf24b600a6597b09c9bfa55ce4821ced25`.
-Author and committer verified: `Alexmozg123 <alexwot1212@yandex.ru>`; local config only.
-Автор и коммитер проверены; изменён только локальный конфиг проекта.
-HTTPS push failed with invalid username/token; SSH authentication also failed. Remote main was rechecked and remained at `7304207f84efc059b61935537beef76c503ee12e`.
-HTTPS push отклонён из-за авторизации; SSH также не авторизован. Проверенный удалённый main остался на исходном коммите.
-No force push was attempted. / Force push не выполнялся.
+Попытка расширенного доступа не была выполнена: автоматическая проверка разрешения завершилась ошибкой размера контекста проверяющей модели. Поэтому публикация новых изменений пока не подтверждена. Проверки остановки, восстановления и API от 26 декабря не выдаются за повторно выполненные 30 декабря.
+
+## Проверка оформления 30 декабря
+
+Проверены синтаксис Python, синтаксис shell, блоки EN/RU в строках документации Python, корректность TOML, локальные ссылки Markdown и отсутствие ошибок пробелов через `git diff --check`. Логика проверочных скриптов не менялась.
+
+Подготовка коммита остановлена до его создания: песочница запрещает запись `.git/index.lock`. Расширенный доступ недоступен из-за описанной выше ошибки автоматической проверки. Поэтому текущие правки остаются незакоммиченными; данные автора в локальном Git-конфиге проверены и соответствуют требованиям владельца.
+
+## Переход на подписку ChatGPT — 30 декабря
+
+Владелец разрешил обработку памяти OpenAI; браузерный OAuth-вход завершён. `hindsight-admin chatgpt status` подтвердил вход и разрешение использовать план. Значения токенов не выводились.
+
+Рабочая конфигурация: провайдер `chatgpt`, модель `gpt-6-luna`, endpoint `https://api.openai.com/v1`. Журнал подтвердил успешное соединение. API-ключ не настроен. Embeddings и reranker имеют провайдер `local`.
+
+Тома после применения Compose:
+
+- `engineer-mind-memory_data` — прежняя база, `/home/hindsight/.pg0`.
+- `engineer-mind-memory_models` — локальный кеш моделей.
+- `engineer-mind-memory_chatgpt-auth` — отдельная OAuth-авторизация, доступная для обновления токенов.
+
+Старый факт `Aurora-742` извлечён после смены провайдера. Новая запись о разрешённом переходе сохранена с маркером `amber-cabinet-930`, документом `chatgpt-migration-approved-20261230` и тегом `chatgpt-migration-canary`. Recall вернул маркер; reflect ответил с опорой на извлечённые факты. Провайдер сообщил 3628 токенов для retain и 17970 для reflect; это расход лимитов плана, а не счёт API.
+
+Первый вымышленный пример `Vega-930` дал ноль извлечённых фактов при успешном HTTP-ответе. Поэтому проверка повторена на реальном согласованном факте перехода и пройдена. Успешного ответа retain недостаточно: содержимое обязательно проверять через recall.
+
+Перед сменой провайдера создан архив `backups/hindsight-20261230T103848Z.tgz`. OAuth не входит в копии БД, при его утрате нужен повторный вход. Значения учётных данных в документы не включаются.
+
+В Compose добавлены стабильный ID worker и 75 секунд на корректную остановку. Модель закреплена явно. Автоматический fallback на Ollama или платный API не включён.
+
+После пересоздания основного контейнера повторно получены старый факт и новая запись с маркером; отдельный MCP-клиент завершился `MCP recall PASS`. Авторизация сохранилась в отдельном томе, запуск повторно проверил соединение ChatGPT.
+
+Создана свежая копия `backups/hindsight-20261230T104510Z.tgz`. Обновлённый скрипт восстановления использовал ChatGPT и отдельный временный том: `RESTORE PASS`. Старый факт извлечён из восстановленной БД. Временный контейнер и том удалены; основной сервис продолжает работать.
+
+Проверены синтаксис Python и shell, ссылки Markdown, TOML, Compose и `git diff --check`. Доступ к GitHub из расширенного терминала восстановлен; fetch подтвердил совпадение локального HEAD и удалённого main перед новым коммитом.

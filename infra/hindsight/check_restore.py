@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Restore latest backup into a disposable volume / Проверка восстановления."""
+"""
+EN: Restores the latest backup into a temporary volume and verifies recall.
+    Starts a separate API on loopback port 18888 and removes its temporary
+    container and volume afterward. Leaves the main data volume unchanged.
+
+RU: Восстанавливает последнюю копию во временный том и проверяет recall.
+    Запускает отдельный API на loopback-порту 18888, затем удаляет свои
+    временные контейнер и том. Основной том данных не изменяется.
+"""
 from pathlib import Path
 import subprocess
 import time
@@ -21,9 +29,10 @@ try:
         '-v', volume + ':/target', '-v', str(archive.parent) + ':/backup:ro', image,
         '-c', 'tar xzf "/backup/$1" -C /target', 'sh', archive.name)
     run('docker', 'run', '-d', '--name', container, '-p', '127.0.0.1:18888:8888',
-        '-e', 'HINDSIGHT_API_LLM_PROVIDER=ollama',
-        '-e', 'HINDSIGHT_API_LLM_MODEL=qwen2.5:3b',
-        '-e', 'HINDSIGHT_API_LLM_BASE_URL=http://host.docker.internal:11434/v1',
+        '-e', 'HINDSIGHT_API_LLM_PROVIDER=chatgpt',
+        '-e', 'HINDSIGHT_API_LLM_MODEL=gpt-6-luna',
+        '-e', 'HINDSIGHT_API_LLM_CHATGPT_HOME=/home/hindsight/.hindsight/chatgpt',
+        '-v', 'engineer-mind-memory_chatgpt-auth:/home/hindsight/.hindsight/chatgpt',
         '-v', volume + ':/home/hindsight/.pg0',
         '-v', 'engineer-mind-memory_models:/home/hindsight/.cache', image)
     ready = False

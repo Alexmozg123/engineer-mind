@@ -4,19 +4,21 @@ services:
     image: images.hindsight.ai/hindsight@sha256:173c2d5c0960995231f722bcb93ac66a73b22ddf3fd97ba797538e49b9f022c4
     platform: linux/arm64
     restart: unless-stopped
+    stop_grace_period: 75s
     ports:
       - "127.0.0.1:8888:8888"
       - "127.0.0.1:9999:9999"
     environment:
-      HINDSIGHT_API_LLM_PROVIDER: ollama
-      HINDSIGHT_API_LLM_BASE_URL: http://host.docker.internal:11434/v1
-      HINDSIGHT_API_LLM_MODEL: qwen2.5:3b
+      HINDSIGHT_API_LLM_PROVIDER: chatgpt
+      HINDSIGHT_API_LLM_MODEL: gpt-6-luna
+      HINDSIGHT_API_LLM_CHATGPT_HOME: /home/hindsight/.hindsight/chatgpt
+      HINDSIGHT_API_WORKER_ID: engineer-mind-memory
       HINDSIGHT_API_LLM_MAX_CONCURRENT: "1"
       HINDSIGHT_API_LLM_TIMEOUT: "300"
-      HINDSIGHT_API_LLM_OLLAMA_NUM_CTX: "16384"
     volumes:
       - data:/home/hindsight/.pg0
       - models:/home/hindsight/.cache
+      - chatgpt-auth:/home/hindsight/.hindsight/chatgpt
     logging:
       driver: json-file
       options:
@@ -25,3 +27,4 @@ services:
 volumes:
   data:
   models:
+  chatgpt-auth:

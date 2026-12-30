@@ -1,26 +1,28 @@
 # EngineerMind
 
-Personal AI Tech Lead and Engineering Mentor — a learning and portfolio project.
-Персональный AI Tech Lead и инженерный наставник — учебный и портфолио-проект.
+Персональный ИИ-наставник и технический лидер для разработчика. Проект помогает пройти инженерный цикл создания LLM-продукта и сформировать портфолио Backend / LLM Engineer.
 
-**Phase 0: Project Bootstrap / Подготовка проекта.** Application implementation has not started. / Реализация приложения не начата.
+Сейчас выполняется **фаза 0 — подготовка проекта**. Приложение ещё не реализовано, его технологический стек не утверждён.
 
-- [Project status / Статус](PROJECT_STATUS.md)
-- [Agent instructions / Инструкции агентам](AGENTS.md)
-- [Bootstrap and operations / Подготовка и эксплуатация](docs/development/BOOTSTRAP.md)
-- [Memory policy / Политика памяти](infra/hindsight/README.md)
-- [Learning / Обучение](docs/learning/LEARNING_LOG.md)
+## С чего начать
 
-Documentation is bilingual (English and Russian); communication is Russian.
-Документация ведётся на английском и русском; общение — на русском.
+- [Текущее состояние и следующий шаг](PROJECT_STATUS.md).
+- [Правила работы coding-агентов](AGENTS.md).
+- [Запуск и обслуживание окружения](docs/development/BOOTSTRAP.md).
+- [Результаты проверок](docs/development/VERIFICATION.md).
+- [Память проекта](infra/hindsight/README.md).
+- [Карта компетенций](docs/learning/SKILL_MAP.md) и [журнал обучения](docs/learning/LEARNING_LOG.md).
 
-Do not advance to Phase 1 without the owner's confirmation.
-Не переходить к Phase 1 без подтверждения владельца.
+## Что уже работает
 
-## Current readiness / Текущая готовность
+Hindsight хранит проектную память локально и использует подписку ChatGPT для LLM-обработки. Владелец разрешил отправку контекста OpenAI; отдельный API-ключ не используется. Проверены сохранение, поиск, синтез ответа, сохранность после перезапуска и восстановление резервной копии. 30 декабря 2026 года текущая сессия агента успешно получила тестовый факт через подключённый MCP-инструмент.
 
-Local memory operations, restart persistence and backup restore passed. A complete fresh coding-agent session recall remains unverified; Phase 0 stays open.
-Локальные операции памяти, перезапуск и восстановление проверены. Recall из полноценной новой сессии агента ещё не подтверждён; Phase 0 остаётся открытой.
+Готовность фазы 0 и оставшиеся условия приёмки описаны в [статусе проекта](PROJECT_STATUS.md).
 
-[Verification details / Подробности проверок](docs/development/VERIFICATION.md).
-Project license / Лицензия проекта: [Apache 2.0](LICENSE). Hindsight is a separate MIT-licensed dependency / Hindsight — отдельная зависимость под MIT.
+## Соглашения
+
+Markdown-документация и общение ведутся на русском. Комментарии и документация в коде содержат отдельные блоки `EN:` и `RU:` с синтаксисом соответствующего языка. Имена API, команд, файлов и технологий сохраняются без перевода.
+
+К следующей фазе переходим после подтверждения владельца. Markdown и утверждённые ADR остаются источником истины; память помогает находить контекст.
+
+Лицензия проекта — [Apache 2.0](LICENSE). Hindsight — отдельная зависимость под лицензией MIT.

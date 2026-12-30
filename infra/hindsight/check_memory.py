@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Synthetic local memory acceptance check / Проверка синтетического факта.
+"""
+EN: Checks retain, recall or reflect against a synthetic local-memory fact.
+    Usage: python3 infra/hindsight/check_memory.py retain|recall|reflect [base_url]
+    Writes raw results to the ignored .runtime/ directory.
 
-Usage: python3 infra/hindsight/check_memory.py retain|recall|reflect [base_url]
-Results are kept outside Git under .runtime/. / Результаты вне Git в .runtime/.
+RU: Проверяет retain, recall или reflect на синтетическом факте локальной памяти.
+    Запуск: python3 infra/hindsight/check_memory.py retain|recall|reflect [base_url]
+    Сохраняет исходные ответы в исключённом из Git каталоге .runtime/.
 """
 import json
 from pathlib import Path
